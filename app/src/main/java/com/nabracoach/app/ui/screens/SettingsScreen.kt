@@ -256,9 +256,9 @@ fun SettingsScreen(
             colors = ButtonDefaults.buttonColors(containerColor = PrimaryTeal),
             shape = RoundedCornerShape(14.dp)
         ) {
-            Icon(Icons.Default.Save, contentDescription = null, tint = Color(0xFF042F2E))
+            Icon(Icons.Default.Save, contentDescription = null, tint = Color.White)
             Spacer(modifier = Modifier.width(6.dp))
-            Text("حفظ الإعدادات", color = Color(0xFF042F2E), fontWeight = FontWeight.Bold)
+            Text("حفظ الإعدادات", color = Color.White, fontWeight = FontWeight.Bold)
         }
 
         Spacer(modifier = Modifier.height(24.dp))
