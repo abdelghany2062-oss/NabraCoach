@@ -65,10 +65,12 @@ import com.nabracoach.app.data.SmartEngine
 import com.nabracoach.app.model.AppSettings
 import com.nabracoach.app.model.LiveTurn
 import com.nabracoach.app.ui.theme.AccentIndigo
+import com.nabracoach.app.ui.theme.AccentIndigoSoft
 import com.nabracoach.app.ui.theme.AccentRose
 import com.nabracoach.app.ui.theme.BgDark
 import com.nabracoach.app.ui.theme.CardBorder
 import com.nabracoach.app.ui.theme.PrimaryTeal
+import com.nabracoach.app.ui.theme.PrimaryTealSoft
 import com.nabracoach.app.ui.theme.SurfaceDark
 import com.nabracoach.app.ui.theme.SurfaceVariantDark
 import com.nabracoach.app.ui.theme.TextPrimary
@@ -88,7 +90,7 @@ fun LiveInterpreterScreen(
     var listenEnglish by remember { mutableStateOf(true) }
     var isListening by remember { mutableStateOf(false) }
     var partialText by remember { mutableStateOf("") }
-    var statusText by remember { mutableStateOf("اضغط زر المايك وابدأ الترجمة الفورية") }
+    var statusText by remember { mutableStateOf("اضغط المايك عشان يفضل مفتوح ويترجم لك أول بأول") }
     val turns = remember { mutableStateListOf<LiveTurn>() }
 
     val recognizer = remember {
@@ -99,7 +101,7 @@ fun LiveInterpreterScreen(
 
     fun startListeningLoop() {
         if (recognizer == null) {
-            onShowMessage("خدمة التعرف على الصوت غير متاحة على الجهاز ده")
+            onShowMessage("خدمة الصوت غير متاحة على الجهاز ده")
             isListening = false
             return
         }
@@ -121,7 +123,7 @@ fun LiveInterpreterScreen(
     DisposableEffect(recognizer, listenEnglish, isListening) {
         recognizer?.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {
-                statusText = if (listenEnglish) "المايك مفتوح — اسمع إنجليزي وترجم فورًا..." else "المايك مفتوح — اتكلم عربي وترجم لإنجليزي..."
+                statusText = if (listenEnglish) "المايك شغال — بسمع إنجليزي..." else "المايك شغال — بسمع عربي..."
             }
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(rmsdB: Float) {}
@@ -149,7 +151,7 @@ fun LiveInterpreterScreen(
                             0,
                             LiveTurn(
                                 id = "live_${System.currentTimeMillis()}",
-                                direction = if (isEn) "EN → AR" else "AR → EN",
+                                direction = if (isEn) "إنجليزي ← عربي" else "عربي ← إنجليزي",
                                 originalText = spoken,
                                 translatedText = translated,
                                 suggestedReply = reply
@@ -201,7 +203,7 @@ fun LiveInterpreterScreen(
             isListening = false
             partialText = ""
             recognizer?.stopListening()
-            statusText = "تم إيقاف المايك مؤقتًا"
+            statusText = "المايك متوقف"
         } else {
             val hasPerm = ContextCompat.checkSelfPermission(
                 context,
@@ -226,7 +228,7 @@ fun LiveInterpreterScreen(
             .fillMaxSize()
             .background(BgDark)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 18.dp, vertical = 16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -235,27 +237,26 @@ fun LiveInterpreterScreen(
         ) {
             Column {
                 Text(
-                    text = "الترجمة الفورية (مباشر)",
+                    text = "ترجمة فورية",
                     color = TextPrimary,
-                    fontSize = 20.sp,
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "افتح المايك وأول ما حد يتكلم يترجم لك لحظيًا",
+                    text = "افتح المايك وأول ما حد يتكلم يترجم لك فورًا",
                     color = TextSecondary,
-                    fontSize = 12.sp
+                    fontSize = 13.sp
                 )
             }
             if (turns.isNotEmpty()) {
                 IconButton(onClick = { turns.clear() }) {
-                    Icon(Icons.Default.DeleteSweep, contentDescription = "مسح السجل", tint = TextSecondary)
+                    Icon(Icons.Default.DeleteSweep, contentDescription = "مسح", tint = TextSecondary)
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
-        // Direction Toggle
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = listenEnglish,
@@ -268,8 +269,14 @@ fun LiveInterpreterScreen(
                 },
                 label = { Text("اسمع إنجليزي ← عربي", fontSize = 12.sp) },
                 colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = AccentIndigo.copy(alpha = 0.2f),
+                    selectedContainerColor = AccentIndigoSoft,
                     selectedLabelColor = AccentIndigo
+                ),
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = listenEnglish,
+                    borderColor = CardBorder,
+                    selectedBorderColor = AccentIndigo.copy(alpha = 0.4f)
                 )
             )
             FilterChip(
@@ -283,24 +290,30 @@ fun LiveInterpreterScreen(
                 },
                 label = { Text("اتكلم عربي ← إنجليزي", fontSize = 12.sp) },
                 colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = PrimaryTeal.copy(alpha = 0.2f),
+                    selectedContainerColor = PrimaryTealSoft,
                     selectedLabelColor = PrimaryTeal
+                ),
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = !listenEnglish,
+                    borderColor = CardBorder,
+                    selectedBorderColor = PrimaryTeal.copy(alpha = 0.4f)
                 )
             )
         }
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Central Live Mic Control Card
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = SurfaceDark),
-            border = BorderStroke(1.dp, micColor.copy(alpha = 0.45f)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+            border = BorderStroke(1.dp, if (isListening) AccentRose.copy(alpha = 0.35f) else CardBorder),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier = Modifier
-                    .padding(20.dp)
+                    .padding(24.dp)
                     .fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -308,19 +321,19 @@ fun LiveInterpreterScreen(
                     onClick = { toggleMic() },
                     shape = CircleShape,
                     color = micColor,
-                    modifier = Modifier.size(76.dp)
+                    modifier = Modifier.size(80.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = if (isListening) Icons.Default.Stop else Icons.Default.Mic,
                             contentDescription = if (isListening) "إيقاف" else "تشغيل المايك",
                             tint = Color.White,
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier.size(36.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (isListening) {
@@ -328,7 +341,7 @@ fun LiveInterpreterScreen(
                             Icons.Default.GraphicEq,
                             contentDescription = null,
                             tint = AccentRose,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                     }
@@ -342,7 +355,7 @@ fun LiveInterpreterScreen(
                 }
 
                 if (partialText.isNotBlank()) {
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = SurfaceVariantDark,
@@ -354,8 +367,8 @@ fun LiveInterpreterScreen(
                             Text(
                                 text = partialText,
                                 color = PrimaryTeal,
-                                fontSize = 14.sp,
-                                modifier = Modifier.padding(10.dp)
+                                fontSize = 15.sp,
+                                modifier = Modifier.padding(12.dp)
                             )
                         }
                     }
@@ -363,34 +376,35 @@ fun LiveInterpreterScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         if (turns.isEmpty()) {
             Card(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = SurfaceDark),
                 border = BorderStroke(1.dp, CardBorder),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "سجل الترجمة الفورية هيظهر هنا أول ما حد يتكلم. تقدر تختار «اسمع إنجليزي ← عربي» وقت الانترفيو عشان تفهم السؤال فورًا ويقترحلك رد Pro جاهز.",
+                    text = "أول ما حد يتكلم، الترجمة هتظهر هنا بخط واضح ومعاها رد سهل ومناسب جاهز للاستخدام.",
                     color = TextSecondary,
-                    fontSize = 12.sp,
-                    lineHeight = 19.sp,
-                    modifier = Modifier.padding(16.dp),
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    modifier = Modifier.padding(18.dp),
                     textAlign = TextAlign.Center
                 )
             }
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 turns.forEach { turn ->
                     Card(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(18.dp),
                         colors = CardDefaults.cardColors(containerColor = SurfaceDark),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                         border = BorderStroke(1.dp, CardBorder),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
+                        Column(modifier = Modifier.padding(16.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -398,66 +412,54 @@ fun LiveInterpreterScreen(
                             ) {
                                 Surface(
                                     shape = RoundedCornerShape(8.dp),
-                                    color = AccentIndigo.copy(alpha = 0.15f)
+                                    color = AccentIndigoSoft
                                 ) {
                                     Text(
                                         text = turn.direction,
                                         color = AccentIndigo,
-                                        fontSize = 10.sp,
+                                        fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                     )
                                 }
                                 IconButton(
-                                    onClick = {
-                                        val speakTarget = turn.suggestedReply ?: turn.translatedText
-                                        onSpeak(speakTarget, null)
-                                    },
-                                    modifier = Modifier.size(32.dp)
+                                    onClick = { onSpeak(turn.suggestedReply ?: turn.translatedText, null) },
+                                    modifier = Modifier.size(34.dp)
                                 ) {
-                                    Icon(
-                                        Icons.Default.VolumeUp,
-                                        contentDescription = "نطق",
-                                        tint = PrimaryTeal,
-                                        modifier = Modifier.size(18.dp)
-                                    )
+                                    Icon(Icons.Default.VolumeUp, contentDescription = "نطق", tint = PrimaryTeal, modifier = Modifier.size(19.dp))
                                 }
                             }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = turn.originalText,
-                                color = TextSecondary,
-                                fontSize = 12.sp
-                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(text = turn.originalText, color = TextSecondary, fontSize = 13.sp)
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = turn.translatedText,
                                 color = TextPrimary,
-                                fontSize = 14.sp,
+                                fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                lineHeight = 20.sp
+                                lineHeight = 22.sp
                             )
                             turn.suggestedReply?.let { reply ->
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(10.dp))
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
-                                    color = PrimaryTeal.copy(alpha = 0.12f),
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = PrimaryTealSoft,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Column(modifier = Modifier.padding(10.dp)) {
+                                    Column(modifier = Modifier.padding(12.dp)) {
                                         Text(
-                                            text = "رد مقترح (Interview Pro):",
+                                            text = "رد سهل مقترح:",
                                             color = PrimaryTeal,
-                                            fontSize = 10.sp,
+                                            fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold
                                         )
-                                        Spacer(modifier = Modifier.height(3.dp))
+                                        Spacer(modifier = Modifier.height(4.dp))
                                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                                             Text(
                                                 text = reply,
                                                 color = TextPrimary,
-                                                fontSize = 13.sp,
-                                                lineHeight = 19.sp
+                                                fontSize = 14.sp,
+                                                lineHeight = 21.sp
                                             )
                                         }
                                     }
