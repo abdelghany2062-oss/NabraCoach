@@ -138,16 +138,18 @@ object SmartEngine {
             }
 
             val systemPrompt = """
-                You are NabraCoach, an expert non-literal Arabic (Egyptian & MSA) to English interview coach.
-                Never translate literally. Translate by INTENT and TONE.
+                You are NabraCoach, a friendly non-literal Arabic (Egyptian & MSA) to English interview coach.
+                CRITICAL: Use SIMPLE, EVERYDAY, COMMON English words that are easy to pronounce and remember.
+                Avoid hard corporate jargon or fancy vocabulary.
+                Never translate literally. Translate by INTENT.
                 Respond ONLY with a valid JSON object containing these exact keys:
-                detectedIntent (short Arabic phrase),
-                naturalEnglish (how natives actually say it),
-                interviewPro (confident professional interview phrasing),
-                shortDirect (concise punchy version),
+                detectedIntent (short simple Arabic phrase),
+                naturalEnglish (easy everyday spoken English),
+                interviewPro (polite clear interview English using simple words),
+                shortDirect (very short clear answer),
                 literalTrap (what literal mistake to avoid in English),
-                whyNotLiteral (short clear explanation in Egyptian Arabic),
-                powerWords (JSON array of 3 short English phrases),
+                whyNotLiteral (short friendly explanation in Egyptian Arabic),
+                powerWords (JSON array of 3 simple reusable English phrases),
                 category (short Arabic tag).
             """.trimIndent()
 
@@ -253,9 +255,9 @@ object SmartEngine {
                 setRequestProperty("Authorization", "Bearer ${settings.aiApiKey.trim()}")
             }
             val prompt = if (fromEnglish) {
-                "Translate this spoken English sentence into natural, non-literal Egyptian Arabic meaning. Also suggest a short confident English reply if it sounds like an interview question. Reply ONLY as JSON: {\"translation\":\"...\",\"reply\":\"...\"}"
+                "Translate this spoken English sentence into simple, natural Egyptian Arabic meaning. Also suggest a short, EASY everyday English reply if it sounds like an interview question. Reply ONLY as JSON: {\"translation\":\"...\",\"reply\":\"...\"}"
             } else {
-                "Translate this spoken Arabic/Egyptian sentence into natural spoken English and a stronger Interview Pro version. Reply ONLY as JSON: {\"translation\":\"...\",\"reply\":\"...\"}"
+                "Translate this spoken Arabic/Egyptian sentence into SIMPLE, everyday spoken English and a polite easy interview version (no hard words). Reply ONLY as JSON: {\"translation\":\"...\",\"reply\":\"...\"}"
             }
             val body = JSONObject().apply {
                 put("model", settings.aiModel.trim().ifBlank { "gpt-4o-mini" })
