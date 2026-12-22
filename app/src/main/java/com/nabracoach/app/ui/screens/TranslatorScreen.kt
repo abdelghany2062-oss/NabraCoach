@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,11 +31,10 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.SlowMotionVideo
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.VolumeUp
-import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -46,7 +44,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -60,7 +57,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -75,10 +71,14 @@ import com.nabracoach.app.model.AppSettings
 import com.nabracoach.app.model.SavedEntry
 import com.nabracoach.app.model.TranslationResult
 import com.nabracoach.app.ui.theme.AccentAmber
+import com.nabracoach.app.ui.theme.AccentAmberSoft
+import com.nabracoach.app.ui.theme.AccentEmerald
 import com.nabracoach.app.ui.theme.AccentIndigo
+import com.nabracoach.app.ui.theme.AccentIndigoSoft
 import com.nabracoach.app.ui.theme.BgDark
 import com.nabracoach.app.ui.theme.CardBorder
 import com.nabracoach.app.ui.theme.PrimaryTeal
+import com.nabracoach.app.ui.theme.PrimaryTealSoft
 import com.nabracoach.app.ui.theme.SurfaceDark
 import com.nabracoach.app.ui.theme.SurfaceVariantDark
 import com.nabracoach.app.ui.theme.TextPrimary
@@ -127,12 +127,12 @@ fun TranslatorScreen(
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
                 putExtra(
                     RecognizerIntent.EXTRA_PROMPT,
-                    if (lang.startsWith("ar")) "اتكلم بالعربي وهنترجمهالك بالمعنى" else "Speak in English to upgrade it"
+                    if (lang.startsWith("ar")) "اتكلم بالعربي" else "Speak in English"
                 )
             }
             speechLauncher.launch(intent)
         } catch (_: Exception) {
-            onShowMessage("خدمة التعرف على الصوت غير متاحة على الجهاز ده")
+            onShowMessage("خدمة الصوت غير متاحة على الجهاز ده")
         }
     }
 
@@ -153,101 +153,61 @@ fun TranslatorScreen(
             .fillMaxSize()
             .background(BgDark)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 18.dp, vertical = 16.dp)
     ) {
-        // Header Banner
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    brush = Brush.horizontalGradient(
-                        listOf(Color(0xFF0F2F35), Color(0xFF1A2242))
-                    ),
-                    shape = RoundedCornerShape(20.dp)
-                )
-                .padding(16.dp)
+        // Simple welcoming header
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
+            Column {
+                Text(
+                    text = "نَبرة",
+                    color = PrimaryTeal,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "إنجليزي سهل وطبيعي — مش حرفي",
+                    color = TextSecondary,
+                    fontSize = 13.sp
+                )
+            }
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = PrimaryTealSoft
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "مترجم نَبرة بالمعنى",
-                        color = TextPrimary,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "مش حرفي — يطلعلك الطبيعي، الاحترافي للانترفيو، والمختصر",
-                        color = TextSecondary,
-                        fontSize = 12.sp
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = PrimaryTeal.copy(alpha = 0.16f)
-                ) {
-                    Text(
-                        text = if (settings.aiApiKey.isNotBlank()) "AI مباشر" else "ذكي أوفلاين",
-                        color = PrimaryTeal,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                    )
-                }
+                Text(
+                    text = if (settings.aiApiKey.isNotBlank()) "AI مباشر" else "بدون نت",
+                    color = PrimaryTeal,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Voice Language Switch
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text("لغة المايك:", color = TextSecondary, fontSize = 12.sp)
-            FilterChip(
-                selected = voiceLang == "ar-EG",
-                onClick = { voiceLang = "ar-EG" },
-                label = { Text("مصري / عربي", fontSize = 12.sp) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = PrimaryTeal.copy(alpha = 0.2f),
-                    selectedLabelColor = PrimaryTeal
-                )
-            )
-            FilterChip(
-                selected = voiceLang == "en-US",
-                onClick = { voiceLang = "en-US" },
-                label = { Text("English Upgrade", fontSize = 12.sp) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = AccentIndigo.copy(alpha = 0.2f),
-                    selectedLabelColor = AccentIndigo
-                )
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // Input Card
+        // Clean Input Card
         Card(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = SurfaceDark),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
             border = BorderStroke(1.dp, CardBorder),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 OutlinedTextField(
                     value = inputText,
                     onValueChange = { inputText = it },
                     placeholder = {
                         Text(
-                            "اكتب فكرتك بالعامية أو بالإنجليزي...\nمثال: سبت شغلي القديم عشان مفيش نمو",
-                            color = TextSecondary.copy(alpha = 0.65f),
-                            fontSize = 13.sp
+                            "عاوز تقول إيه؟\nمثال: سبت شغلي القديم عشان مفيش نمو",
+                            color = TextSecondary.copy(alpha = 0.7f),
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp
                         )
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -263,11 +223,48 @@ fun TranslatorScreen(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = PrimaryTeal,
                         unfocusedBorderColor = CardBorder,
+                        focusedContainerColor = BgDark,
+                        unfocusedContainerColor = BgDark,
                         focusedTextColor = TextPrimary,
                         unfocusedTextColor = TextPrimary
                     ),
                     shape = RoundedCornerShape(14.dp)
                 )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = voiceLang == "ar-EG",
+                        onClick = { voiceLang = "ar-EG" },
+                        label = { Text("مايك عربي", fontSize = 12.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PrimaryTealSoft,
+                            selectedLabelColor = PrimaryTeal
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = voiceLang == "ar-EG",
+                            borderColor = CardBorder,
+                            selectedBorderColor = PrimaryTeal.copy(alpha = 0.4f)
+                        )
+                    )
+                    FilterChip(
+                        selected = voiceLang == "en-US",
+                        onClick = { voiceLang = "en-US" },
+                        label = { Text("مايك إنجليزي", fontSize = 12.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = AccentIndigoSoft,
+                            selectedLabelColor = AccentIndigo
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = voiceLang == "en-US",
+                            borderColor = CardBorder,
+                            selectedBorderColor = AccentIndigo.copy(alpha = 0.4f)
+                        )
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -279,34 +276,34 @@ fun TranslatorScreen(
                     Button(
                         onClick = { runTranslate(inputText) },
                         enabled = !isLoading,
-                        modifier = Modifier.weight(1f).height(46.dp),
+                        modifier = Modifier.weight(1f).height(48.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = PrimaryTeal),
-                        shape = RoundedCornerShape(13.dp)
+                        shape = RoundedCornerShape(14.dp)
                     ) {
                         if (isLoading) {
                             CircularProgressIndicator(
-                                color = Color(0xFF042F2E),
+                                color = Color.White,
                                 strokeWidth = 2.dp,
                                 modifier = Modifier.size(18.dp)
                             )
                         } else {
-                            Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.White)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("ترجم بالمعنى", fontWeight = FontWeight.Bold, color = Color(0xFF042F2E))
+                            Text("ترجم بالمعنى", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 15.sp)
                         }
                     }
 
                     Surface(
                         onClick = { launchVoice(voiceLang) },
                         shape = CircleShape,
-                        color = AccentIndigo,
-                        modifier = Modifier.size(46.dp)
+                        color = PrimaryTealSoft,
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Default.Mic,
                                 contentDescription = "تحدث",
-                                tint = Color.White,
+                                tint = PrimaryTeal,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -315,16 +312,9 @@ fun TranslatorScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         // Quick suggestions
-        Text(
-            text = "جرّب مواقف شائعة:",
-            color = TextSecondary,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium
-        )
-        Spacer(modifier = Modifier.height(6.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -338,20 +328,20 @@ fun TranslatorScreen(
                         runTranslate(sample)
                     },
                     shape = RoundedCornerShape(20.dp),
-                    color = SurfaceVariantDark,
+                    color = SurfaceDark,
                     border = BorderStroke(1.dp, CardBorder)
                 ) {
                     Text(
                         text = sample,
                         color = TextPrimary,
                         fontSize = 12.sp,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                        modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp)
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         // Translation Output
         AnimatedVisibility(visible = result != null) {
@@ -362,21 +352,12 @@ fun TranslatorScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                Icons.Default.Translate,
-                                contentDescription = null,
-                                tint = PrimaryTeal,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "المعنى المقصود: ${res.detectedIntent}",
-                                color = PrimaryTeal,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
+                        Text(
+                            text = "المعنى: ${res.detectedIntent}",
+                            color = TextSecondary,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
 
                         Surface(
                             onClick = {
@@ -392,81 +373,81 @@ fun TranslatorScreen(
                                         timestamp = System.currentTimeMillis()
                                     )
                                 )
-                                onShowMessage("تم الحفظ في بنك إجاباتك ✓")
+                                onShowMessage("اتحفظت في إجاباتي ✓")
                             },
                             shape = RoundedCornerShape(10.dp),
-                            color = PrimaryTeal.copy(alpha = 0.14f)
+                            color = PrimaryTealSoft
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
                                     Icons.Default.BookmarkAdd,
                                     contentDescription = "حفظ",
                                     tint = PrimaryTeal,
-                                    modifier = Modifier.size(15.dp)
+                                    modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("حفظ", color = PrimaryTeal, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("حفظ", color = PrimaryTeal, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
 
                     LevelResultCard(
-                        badge = "INTERVIEW PRO • احترافي للانترفيو",
-                        accent = AccentIndigo,
-                        text = res.interviewPro,
-                        onPlay = { onSpeak(res.interviewPro, null) },
-                        onPlaySlow = { onSpeak(res.interviewPro, 0.75f) },
-                        onCopy = {
-                            clipboard.setText(AnnotatedString(res.interviewPro))
-                            onShowMessage("تم نسخ الصياغة الاحترافية")
-                        }
-                    )
-
-                    LevelResultCard(
-                        badge = "NATURAL • طبيعي ويومي",
+                        badge = "سهلة وطبيعية (الأسهل)",
                         accent = PrimaryTeal,
                         text = res.naturalEnglish,
                         onPlay = { onSpeak(res.naturalEnglish, null) },
-                        onPlaySlow = { onSpeak(res.naturalEnglish, 0.75f) },
+                        onPlaySlow = { onSpeak(res.naturalEnglish, 0.72f) },
                         onCopy = {
                             clipboard.setText(AnnotatedString(res.naturalEnglish))
-                            onShowMessage("تم نسخ الصياغة الطبيعية")
+                            onShowMessage("تم النسخ")
                         }
                     )
 
                     LevelResultCard(
-                        badge = "SHORT & DIRECT • مختصر لو اتزنقت",
-                        accent = Color(0xFF34D399),
-                        text = res.shortDirect,
-                        onPlay = { onSpeak(res.shortDirect, null) },
-                        onPlaySlow = { onSpeak(res.shortDirect, 0.75f) },
+                        badge = "للانترفيو (مرتبة وبسيطة)",
+                        accent = AccentIndigo,
+                        text = res.interviewPro,
+                        onPlay = { onSpeak(res.interviewPro, null) },
+                        onPlaySlow = { onSpeak(res.interviewPro, 0.72f) },
                         onCopy = {
-                            clipboard.setText(AnnotatedString(res.shortDirect))
-                            onShowMessage("تم نسخ الصياغة المختصرة")
+                            clipboard.setText(AnnotatedString(res.interviewPro))
+                            onShowMessage("تم النسخ")
                         }
                     )
 
-                    // Literal Trap Warning Card
+                    LevelResultCard(
+                        badge = "مختصرة (رد سريع)",
+                        accent = AccentEmerald,
+                        text = res.shortDirect,
+                        onPlay = { onSpeak(res.shortDirect, null) },
+                        onPlaySlow = { onSpeak(res.shortDirect, 0.72f) },
+                        onCopy = {
+                            clipboard.setText(AnnotatedString(res.shortDirect))
+                            onShowMessage("تم النسخ")
+                        }
+                    )
+
+                    // Friendly Tip instead of harsh warning
                     Card(
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = AccentAmber.copy(alpha = 0.08f)),
-                        border = BorderStroke(1.dp, AccentAmber.copy(alpha = 0.35f)),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(containerColor = AccentAmberSoft),
+                        border = BorderStroke(1.dp, AccentAmber.copy(alpha = 0.25f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
+                        Column(modifier = Modifier.padding(15.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    Icons.Default.WarningAmber,
+                                    Icons.Default.Lightbulb,
                                     contentDescription = null,
                                     tint = AccentAmber,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "تجنب الترجمة الحرفية:",
+                                    text = "نصيحة سريعة (بلاش الترجمة الحرفية)",
                                     color = AccentAmber,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
@@ -475,32 +456,32 @@ fun TranslatorScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                                 Text(
-                                    text = "✗  \"${res.literalTrap}\"",
-                                    color = Color(0xFFFCD34D),
+                                    text = "×  \"${res.literalTrap}\"",
+                                    color = AccentAmber,
                                     fontSize = 13.sp,
-                                    fontWeight = FontWeight.Medium
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
-                            Spacer(modifier = Modifier.height(6.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = res.whyNotLiteral,
-                                color = TextPrimary.copy(alpha = 0.9f),
-                                fontSize = 12.sp,
-                                lineHeight = 18.sp
+                                color = TextPrimary,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp
                             )
                         }
                     }
 
-                    // Power Words
+                    // Easy Phrases Chips
                     if (res.powerWords.isNotEmpty()) {
                         Column {
                             Text(
-                                text = "كلمات ذهبية احفظها واستخدمها:",
+                                text = "كلمات سهلة احفظها (اضغط عشان تسمعها):",
                                 color = TextSecondary,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium
                             )
-                            Spacer(modifier = Modifier.height(6.dp))
+                            Spacer(modifier = Modifier.height(8.dp))
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -509,26 +490,26 @@ fun TranslatorScreen(
                                     res.powerWords.forEach { word ->
                                         Surface(
                                             onClick = { onSpeak(word, 0.85f) },
-                                            shape = RoundedCornerShape(10.dp),
-                                            color = AccentIndigo.copy(alpha = 0.14f),
-                                            border = BorderStroke(1.dp, AccentIndigo.copy(alpha = 0.35f))
+                                            shape = RoundedCornerShape(12.dp),
+                                            color = SurfaceDark,
+                                            border = BorderStroke(1.dp, CardBorder)
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Text(
                                                     text = word,
-                                                    color = Color(0xFFC7D2FE),
-                                                    fontSize = 12.sp,
+                                                    color = TextPrimary,
+                                                    fontSize = 13.sp,
                                                     fontWeight = FontWeight.Medium
                                                 )
-                                                Spacer(modifier = Modifier.width(4.dp))
+                                                Spacer(modifier = Modifier.width(6.dp))
                                                 Icon(
                                                     Icons.Default.VolumeUp,
                                                     contentDescription = "نطق",
-                                                    tint = AccentIndigo,
-                                                    modifier = Modifier.size(13.dp)
+                                                    tint = PrimaryTeal,
+                                                    modifier = Modifier.size(15.dp)
                                                 )
                                             }
                                         }
@@ -555,12 +536,13 @@ fun LevelResultCard(
     onCopy: () -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceDark),
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        border = BorderStroke(1.dp, CardBorder),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -568,14 +550,14 @@ fun LevelResultCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = accent.copy(alpha = 0.15f)
+                    color = accent.copy(alpha = 0.1f)
                 ) {
                     Text(
                         text = badge,
                         color = accent,
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                     )
                 }
 
@@ -585,7 +567,7 @@ fun LevelResultCard(
                             Icons.Default.VolumeUp,
                             contentDescription = "استمع",
                             tint = accent,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(19.dp)
                         )
                     }
                     IconButton(onClick = onPlaySlow, modifier = Modifier.size(34.dp)) {
@@ -607,16 +589,15 @@ fun LevelResultCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
                     text = text,
                     color = TextPrimary,
-                    fontSize = 15.sp,
-                    lineHeight = 22.sp,
-                    fontWeight = FontWeight.Medium,
-                    style = MaterialTheme.typography.bodyLarge
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Medium
                 )
             }
         }
