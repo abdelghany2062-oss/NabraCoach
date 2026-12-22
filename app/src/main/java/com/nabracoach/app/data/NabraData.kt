@@ -16,7 +16,9 @@ object NabraData {
         "بعرف أشتغل تحت ضغط",
         "أنا سريع التعلم",
         "إيه توقعات المرتب؟",
-        "مش فاكر بالظبط بس هقولك الفكرة"
+        "مش فاكر بالظبط بس هقولك الفكرة",
+        "بحب أشتغل مع تيم",
+        "إيه نقطة ضعفك؟"
     )
 
     val phrasePatterns: List<PhrasePattern> = listOf(
@@ -24,13 +26,13 @@ object NabraData {
             keywords = listOf("طور", "تطوير", "أطور", "اتعلم", "أتعلم", "نمو", "grow", "develop", "learn more"),
             result = TranslationResult(
                 sourceText = "عاوز أطور نفسي وأتعلم حاجات جديدة",
-                detectedIntent = "الطموح والتطور المهني",
-                naturalEnglish = "I want to keep growing and learn new skills.",
-                interviewPro = "I'm looking for a role where I can continuously expand my skill set and take on bigger challenges.",
-                shortDirect = "I'm eager to grow and level up my skills.",
+                detectedIntent = "إنك عاوز تتعلم وتكبر",
+                naturalEnglish = "I want to learn new things and get better at my job.",
+                interviewPro = "I'm looking for a job where I can learn new skills and grow with the team.",
+                shortDirect = "I want to keep learning and growing.",
                 literalTrap = "I want to develop myself.",
-                whyNotLiteral = "الترجمة الحرفية 'develop myself' مفهومة لكنها بتبان مترجمة من العربي ومش مستخدمة طبيعيًا في الانترفيو. الأجانب بيقولوا expand my skills أو grow professionally.",
-                powerWords = listOf("expand my skill set", "take on challenges", "grow professionally"),
+                whyNotLiteral = "الأجانب مبيقولوش 'develop myself' في الكلام العادي. قول ببساطة 'learn new skills' أو 'get better' — سهلة وطبيعية جدًا.",
+                powerWords = listOf("learn new skills", "get better", "grow with the team"),
                 category = "الدوافع"
             )
         ),
@@ -38,13 +40,13 @@ object NabraData {
             keywords = listOf("سبت", "تركت", "مشيت", "شغلي القديم", "الشركة القديمة", "leave my job", "left my job", "quit"),
             result = TranslationResult(
                 sourceText = "سبت شغلي القديم عشان مفيش تطور",
-                detectedIntent = "سبب ترك العمل السابق",
-                naturalEnglish = "I left my last job because there wasn't much room to grow.",
-                interviewPro = "I appreciated my previous role, and now I'm ready for a new environment with clearer growth opportunities and greater impact.",
-                shortDirect = "I'm ready for my next step and more growth.",
-                literalTrap = "I left my old work because it was bad / no development.",
-                whyNotLiteral = "في الانترفيو أبدًا متقولش 'bad' أو 'old work'. استخدم previous role وركز على اللي رايح له مش اللي بتهرب منه.",
-                powerWords = listOf("previous role", "growth opportunities", "greater impact"),
+                detectedIntent = "سبب ترك الشغل القديم",
+                naturalEnglish = "I left my last job because I wanted a new chance to grow.",
+                interviewPro = "I learned a lot in my last job, and now I'm ready for a new step where I can grow more.",
+                shortDirect = "I'm ready for my next step.",
+                literalTrap = "I left my old work because it was bad.",
+                whyNotLiteral = "بلاش تقول 'old work' أو 'bad'. قول 'last job' وخلي كلامك إيجابي وسهل: 'I learned a lot, and now I'm ready for a new step.'",
+                powerWords = listOf("last job", "new step", "grow more"),
                 category = "الدوافع"
             )
         ),
@@ -52,13 +54,13 @@ object NabraData {
             keywords = listOf("ضغط", "تحت ضغط", "زحمة", "مواعيد", "deadline", "pressure", "stress"),
             result = TranslationResult(
                 sourceText = "بعرف أشتغل تحت ضغط",
-                detectedIntent = "إدارة الضغط والوقت",
-                naturalEnglish = "I handle pressure well and stay calm when things get busy.",
-                interviewPro = "I thrive under tight deadlines by prioritizing critical tasks and keeping communication clear.",
-                shortDirect = "I stay focused and deliver under pressure.",
+                detectedIntent = "التعامل مع ضغط الشغل",
+                naturalEnglish = "I stay calm when work gets busy.",
+                interviewPro = "I handle busy days well. I focus on the most important tasks first and finish on time.",
+                shortDirect = "I stay calm and get the work done.",
                 literalTrap = "I know how to work under pressure.",
-                whyNotLiteral = "'I know how to' بتدي إحساس إنك تعرف نظريًا بس. قول 'I handle' أو 'I thrive under' عشان تبين ثقة وخبرة فعلية.",
-                powerWords = listOf("thrive under tight deadlines", "prioritizing", "stay focused"),
+                whyNotLiteral = "'I know how to' طويلة ومش طبيعية. قول ببساطة 'I stay calm' و'finish on time' — كلمات سهلة وكل الناس بتفهمها.",
+                powerWords = listOf("stay calm", "most important tasks", "finish on time"),
                 category = "نقاط القوة"
             )
         ),
@@ -66,27 +68,27 @@ object NabraData {
             keywords = listOf("سريع التعلم", "بتعلم بسرعة", "بسرعة", "fast learner", "quick learner"),
             result = TranslationResult(
                 sourceText = "أنا سريع التعلم",
-                detectedIntent = "سرعة التأقلم والتعلم",
-                naturalEnglish = "I pick up new things pretty quickly.",
-                interviewPro = "I adapt quickly to new tools and workflows, which helps me start contributing early.",
-                shortDirect = "I ramp up fast and adapt easily.",
+                detectedIntent = "سرعة التعلم والتأقلم",
+                naturalEnglish = "I pick up new things quickly.",
+                interviewPro = "I learn new things fast, so I can start helping the team right away.",
+                shortDirect = "I learn fast and adapt easily.",
                 literalTrap = "I am a fast learner.",
-                whyNotLiteral = "جملة 'fast learner' مستهلكة جدًا ومبتثبتش حاجة. لما تقول 'I adapt quickly and start contributing early' بتبين النتيجة للشركة.",
-                powerWords = listOf("pick up quickly", "adapt to workflows", "ramp up fast"),
+                whyNotLiteral = "جملة 'fast learner' محفوظة ومكررة. لما تقول 'I pick up new things quickly' أو 'start helping right away' بتبان أسهل وأصدق بكتير.",
+                powerWords = listOf("pick up quickly", "right away", "learn fast"),
                 category = "نقاط القوة"
             )
         ),
         PhrasePattern(
             keywords = listOf("مرتب", "راتب", "فلوس", "توقعات", "salary", "pay", "compensation", "expectation"),
             result = TranslationResult(
-                sourceText = "مرتبي المتوقع كام / نتفق على المرتب",
-                detectedIntent = "مفاوضة الراتب",
-                naturalEnglish = "I'm open to discussing a fair salary for this role.",
-                interviewPro = "I'm flexible and looking for a competitive package that reflects the role's scope and my experience. Do you have a budget range in mind?",
-                shortDirect = "I'm looking for a fair, market-aligned range.",
-                literalTrap = "How much money you will give me?",
-                whyNotLiteral = "في الانترفيو استخدم كلمة 'package' أو 'compensation range' بدل 'money'. والسؤال العكسي عن الـ budget range بيحفظ لك موقفك التفاوضي.",
-                powerWords = listOf("competitive package", "reflects my experience", "budget range"),
+                sourceText = "إيه توقعات المرتب؟",
+                detectedIntent = "الكلام عن المرتب",
+                naturalEnglish = "I'm open to a fair salary for this job.",
+                interviewPro = "I'm flexible and looking for a fair salary for my experience. What budget do you have for this role?",
+                shortDirect = "I'm looking for a fair salary.",
+                literalTrap = "How much money will you give me?",
+                whyNotLiteral = "متستخدمش كلمة 'money'. قول 'fair salary' واسألهم ببساطة 'What budget do you have?'.",
+                powerWords = listOf("fair salary", "I'm flexible", "budget"),
                 category = "الراتب"
             )
         ),
@@ -94,13 +96,13 @@ object NabraData {
             keywords = listOf("مش فاكر", "نسيت", "هقولك الفكرة", "don't remember", "forgot", "not sure"),
             result = TranslationResult(
                 sourceText = "مش فاكر التفاصيل بالظبط بس هقولك الفكرة",
-                detectedIntent = "شراء وقت بثقة بدون توتر",
-                naturalEnglish = "I don't recall every detail off the top of my head, but here's the main idea.",
-                interviewPro = "To give you the big picture accurately, here's how we approached it—and I'd be happy to follow up with exact figures.",
-                shortDirect = "Here's the high-level takeaway.",
-                literalTrap = "I don't remember well, sorry, I will say the idea.",
-                whyNotLiteral = "الاعتذار الكتير بيضعف الثقة. استخدام 'off the top of my head' أو 'the big picture' بيبين إنك متمكن ولغتك طبيعية جدًا.",
-                powerWords = listOf("off the top of my head", "big picture", "follow up"),
+                detectedIntent = "إنك مش فاكر التفصيل الدقيق",
+                naturalEnglish = "I don't remember every detail, but here is the main idea.",
+                interviewPro = "I don't have the exact number right now, but I can share the main idea and send you the details later.",
+                shortDirect = "Here is the main idea.",
+                literalTrap = "Sorry I forgot, I will try to say it.",
+                whyNotLiteral = "مفيش داعي تعتذر كتير. قول بهدوء 'here is the main idea' أو 'I can send you the details later'.",
+                powerWords = listOf("main idea", "right now", "later"),
                 category = "التواصل"
             )
         ),
@@ -108,13 +110,13 @@ object NabraData {
             keywords = listOf("فريق", "تيم", "جماعي", "مع زمايلي", "team", "teamwork", "colleagues"),
             result = TranslationResult(
                 sourceText = "بحب أشتغل في تيم وبساعد زمايلي",
-                detectedIntent = "العمل الجماعي والتعاون",
-                naturalEnglish = "I enjoy working with a team and supporting others.",
-                interviewPro = "I collaborate effectively across teams, share context openly, and step in to unblock teammates whenever needed.",
-                shortDirect = "I'm a collaborative, dependable team player.",
+                detectedIntent = "العمل الجماعي",
+                naturalEnglish = "I like working with a team and helping others.",
+                interviewPro = "I work well with others. I always share updates and help my team when they need it.",
+                shortDirect = "I'm a helpful team player.",
                 literalTrap = "I love work in group and help my friends.",
-                whyNotLiteral = "في الشغل اسمهم teammates أو colleagues مش friends. وكلمة 'unblock' و'collaborate' بتدي وزن احترافي جدًا.",
-                powerWords = listOf("collaborate effectively", "share context", "unblock teammates"),
+                whyNotLiteral = "في الشغل قول 'team' أو 'others' مش 'friends'. وكلمة 'share updates' سهلة وبتبين إنك منظم.",
+                powerWords = listOf("work well with others", "share updates", "team player"),
                 category = "نقاط القوة"
             )
         ),
@@ -122,13 +124,13 @@ object NabraData {
             keywords = listOf("نقطة ضعف", "عيبي", "بقلق", "مثالي", "weakness", "mistake", "problem"),
             result = TranslationResult(
                 sourceText = "نقطة ضعفي إني بركز زيادة في التفاصيل",
-                detectedIntent = "الاعتراف بضعف مع خطة تحسين",
-                naturalEnglish = "Sometimes I spend too much time perfecting small details.",
-                interviewPro = "Early in my career, I tended to over-focus on small details. Now I time-box tasks and align on priorities first so quality never slows delivery.",
-                shortDirect = "I used to over-perfect, so now I prioritize better.",
+                detectedIntent = "الرد على سؤال نقطة الضعف",
+                naturalEnglish = "Sometimes I spend too much time on small details.",
+                interviewPro = "Sometimes I focus too much on small details. Now I make a list and do the most important things first.",
+                shortDirect = "I used to overthink small details, now I plan better.",
                 literalTrap = "My weakness is I am a perfectionist.",
-                whyNotLiteral = "جملة 'I am a perfectionist' بقت كليشيه معروف للـ HR. الأحسن تحكي عادة حقيقية و**الطريقة** اللي بتعالجها بيها دلوقتي.",
-                powerWords = listOf("time-box tasks", "align on priorities", "balance quality"),
+                whyNotLiteral = "كلمة 'perfectionist' مكررة جدًا والـ HR بيسمعها كل يوم. قول عادة بسيطة وقول بتصلحها إزاي.",
+                powerWords = listOf("small details", "make a list", "plan better"),
                 category = "نقاط الضعف"
             )
         ),
@@ -136,13 +138,13 @@ object NabraData {
             keywords = listOf("مستقبل", "خمس سنين", "5 سنين", "بعدين", "five years", "5 years", "future"),
             result = TranslationResult(
                 sourceText = "شايف نفسي فين بعد 5 سنين",
-                detectedIntent = "الرؤية المهنية والاستقرار",
-                naturalEnglish = "I see myself taking on more responsibility and growing with the company.",
-                interviewPro = "In five years, I'd like to be recognized as a trusted leader in this domain—delivering measurable results and mentoring newer team members.",
-                shortDirect = "Growing into a senior, high-impact role here.",
+                detectedIntent = "خطتك للمستقبل",
+                naturalEnglish = "I want to grow in my job and take on more responsibility.",
+                interviewPro = "In five years, I'd like to be really good at what I do, take on bigger tasks, and help new people on the team.",
+                shortDirect = "Growing with the company and doing bigger work.",
                 literalTrap = "After five years I want to be manager in your place.",
-                whyNotLiteral = "الأفضل تتكلم عن الأثر والتعلم ومساعدة الفريق (mentoring) بدل التركيز على المنصب فقط أو جملة 'in your place'.",
-                powerWords = listOf("measurable results", "trusted leader", "mentoring"),
+                whyNotLiteral = "بلاش تقول 'in your place'. قول ببساطة إنك عاوز تبقى شاطر في شغلك وتساعد الفريق.",
+                powerWords = listOf("take on more", "bigger tasks", "help new people"),
                 category = "الرؤية"
             )
         ),
@@ -150,13 +152,13 @@ object NabraData {
             keywords = listOf("عرفني", "عن نفسي", "خبرتي", "introduce", "tell me about", "background"),
             result = TranslationResult(
                 sourceText = "أنا عندي خبرة وبحب شغلي وحابب أنضم ليكم",
-                detectedIntent = "التعريف بالنفس في بداية الانترفيو",
-                naturalEnglish = "I have solid experience in my field, and I'm really excited about this opportunity.",
-                interviewPro = "I bring hands-on experience delivering reliable results in fast-moving environments, and I'm excited to contribute that focus to your team.",
-                shortDirect = "I'm a results-driven professional excited to contribute here.",
-                literalTrap = "My name is ... I graduated ... I love this work.",
-                whyNotLiteral = "ابدأ بقيمتك وخبرتك (I bring hands-on experience...) مش بسيرتك الذاتية من المدرسة. استخدم معادلة: الحاضر → إنجاز → ليه الشركة دي.",
-                powerWords = listOf("hands-on experience", "delivering results", "excited to contribute"),
+                detectedIntent = "التعريف بنفسك",
+                naturalEnglish = "I have good experience in my field, and I'm excited to join your team.",
+                interviewPro = "I've been working in my field for a few years. I enjoy solving problems and doing clean work, and I'd love to bring that to your team.",
+                shortDirect = "I'm experienced, reliable, and excited about this job.",
+                literalTrap = "My name is... I graduated from... I love this work.",
+                whyNotLiteral = "ابدأ بالخبرة اللي تفيد الشركة على طول مش بسرد حياتك من المدرسة.",
+                powerWords = listOf("good experience", "clean work", "join your team"),
                 category = "الافتتاحية"
             )
         ),
@@ -164,13 +166,13 @@ object NabraData {
             keywords = listOf("مشكلة", "خلاف", "اتفقناش", "disagreement", "conflict", "argument"),
             result = TranslationResult(
                 sourceText = "حصل خلاف في الشغل بس حليناه بالهدوء",
-                detectedIntent = "حل الخلافات المهنية",
-                naturalEnglish = "We saw things differently, so we talked it through and found a middle ground.",
-                interviewPro = "When a disagreement came up, I listened first to understand their goal, then we aligned on shared priorities to reach a practical solution.",
-                shortDirect = "We listened, aligned on goals, and solved it calmly.",
-                literalTrap = "We made a fight in work but after I solved it.",
-                whyNotLiteral = "تجنب تمامًا كلمات سلبية زي fight أو argument. الكلمة الذهبية هنا هي 'aligned on shared priorities' و'middle ground'.",
-                powerWords = listOf("talked it through", "aligned on priorities", "middle ground"),
+                detectedIntent = "حل خلاف مع زميل",
+                naturalEnglish = "We had different ideas, so we talked calmly and agreed on a solution.",
+                interviewPro = "We didn't agree at first, so I listened to their idea, we talked about what is best for the work, and we found a good solution.",
+                shortDirect = "We listened, stayed calm, and solved it together.",
+                literalTrap = "We made a fight in work but I solved it.",
+                whyNotLiteral = "ابعد تمامًا عن كلمة 'fight'. قول 'we had different ideas' — سهلة ومهذبة جدًا.",
+                powerWords = listOf("different ideas", "talked calmly", "good solution"),
                 category = "المواقف"
             )
         ),
@@ -178,13 +180,13 @@ object NabraData {
             keywords = listOf("سؤال", "استفسار", "اسألهم", "questions for us", "ask you"),
             result = TranslationResult(
                 sourceText = "إيه اللي بيخلي الشخص ينجح في الوظيفة دي؟",
-                detectedIntent = "سؤال ذكي في نهاية الانترفيو",
-                naturalEnglish = "What does success look like in this role?",
-                interviewPro = "If I join the team, what would make the first 90 days a clear success from your perspective?",
-                shortDirect = "What defines success in the first 90 days?",
+                detectedIntent = "سؤال تسأله في آخر الانترفيو",
+                naturalEnglish = "What makes someone successful in this job?",
+                interviewPro = "If I join your team, what should I focus on in the first few months to do a great job?",
+                shortDirect = "What does a good start look like here?",
                 literalTrap = "What I must do to be good employee?",
-                whyNotLiteral = "سؤال أول 90 يوم (first 90 days) من أقوى الأسئلة اللي بتبين للـ HR إنك بتفكر بعقلية إنجاز مش مجرد موظف بينتظر أوامر.",
-                powerWords = listOf("first 90 days", "clear success", "from your perspective"),
+                whyNotLiteral = "جملة 'do a great job' و'first few months' أسهل وأشيك بكتير من كلام رسمي صعب.",
+                powerWords = listOf("focus on", "first few months", "do a great job"),
                 category = "الختام"
             )
         )
@@ -196,13 +198,13 @@ object NabraData {
             category = "Intro",
             categoryAr = "الافتتاحية",
             questionEn = "Tell me about yourself.",
-            questionAr = "كلمني عن نفسك (أول وأهم سؤال في أي انترفيو)",
-            hintAr = "استخدم معادلة: شغلك الحالي ← أهم إنجاز ← ليه مقدم على الوظيفة دي (دقيقة واحدة بس).",
-            keyPoints = listOf("حاضر (Present)", "خبرة أو إنجاز (Past)", "الهدف القادم (Future)"),
-            naturalAnswer = "I've spent the last few years working in my field, where I enjoy solving real problems and helping teams stay organized. Lately, I've been looking for a new challenge where I can bring that energy and keep growing.",
-            proAnswer = "I bring hands-on experience delivering consistent results in collaborative environments. In my most recent role, I focused on improving daily workflows and meeting tight goals without sacrificing quality. I'm now excited to apply those strengths to a broader role with your team.",
-            shortAnswer = "I'm a reliable, results-focused professional ready to add value here.",
-            trapAr = "مترجعش تحكي قصة حياتك من أيام الكلية — ركز على القيمة اللي هتضيفها للشركة."
+            questionAr = "كلمني عن نفسك",
+            hintAr = "احكي في 3 جمل سهلة: شغلك الحالي ← عملت إيه مهم ← ليه عاوز الوظيفة دي.",
+            keyPoints = listOf("شغلك الحالي", "خبرتك", "ليه هنا"),
+            naturalAnswer = "I've been working in my field for the last few years. I like staying organized and helping people get things done. Now I'm looking for a new job where I can keep learning.",
+            proAnswer = "I have hands-on experience in my field, and I care about doing my work well and on time. In my last job, I helped my team stay on track every day. I'm really excited to bring that same energy to your team.",
+            shortAnswer = "I'm a reliable worker who loves learning and getting things done.",
+            trapAr = "مترجعش تحكي قصة حياتك من أيام المدرسة — ابدأ من شغلك وملخص خبرتك."
         ),
         InterviewQuestion(
             id = "q2",
@@ -210,25 +212,25 @@ object NabraData {
             categoryAr = "الدوافع",
             questionEn = "Why do you want to work here?",
             questionAr = "ليه عاوز تشتغل معانا؟",
-            hintAr = "اربط بين حاجة بتميز الشركة وبين شغفك أو خبرتك الشخصية.",
-            keyPoints = listOf("ميزة في الشركة", "ليه مناسبة لك", "إيه اللي هتضيفه"),
-            naturalAnswer = "I really admire the work your team is doing and how you treat customers. It feels like a place where I can contribute right away and learn a lot.",
-            proAnswer = "What stands out to me is your focus on practical impact and strong team culture. My background aligns well with that mindset, and I'd love the opportunity to contribute meaningfully from day one.",
-            shortAnswer = "Your mission aligns with my strengths and where I want to grow.",
-            trapAr = "متقولش 'because I need a job' أو 'because it's close to home' فقط."
+            hintAr = "قول حاجة عاجباك في الشركة + إنك تقدر تفيدهم.",
+            keyPoints = listOf("حاجة حلوة في الشركة", "ليه مناسبة لك", "إزاي هتساعد"),
+            naturalAnswer = "I like what your company does and how you treat customers. It seems like a great place to work and learn.",
+            proAnswer = "I really like your company's reputation and the way your team works. I feel my skills fit well here, and I'd be happy to help the team grow.",
+            shortAnswer = "It's a great place to do good work and grow.",
+            trapAr = "بلاش تقول 'because I need a job' بس."
         ),
         InterviewQuestion(
             id = "q3",
             category = "Strength",
             categoryAr = "نقاط القوة",
             questionEn = "What is your biggest strength?",
-            questionAr = "إيه أقوى نقطة قوة عندك؟",
-            hintAr = "اذكر مهارة واحدة قوية + موقف حقيقي يثبتها مش صفات عامة.",
-            keyPoints = listOf("مهارة محددة", "موقف حقيقي", "النتيجة الإيجابية"),
-            naturalAnswer = "I'd say staying calm and figuring things out when plans change. People usually count on me to keep things moving.",
-            proAnswer = "My strongest asset is structured problem-solving under pressure. When priorities shift unexpectedly, I break the issue down, communicate clearly, and keep delivery on track.",
-            shortAnswer = "I stay calm, prioritize fast, and turn messy tasks into clear results.",
-            trapAr = "تجنب 'I work very hard' من غير مثال عملي."
+            questionAr = "إيه أقوى ميزة عندك؟",
+            hintAr = "اختار ميزة واحدة واضحة واحكي مثال قصير عليها.",
+            keyPoints = listOf("ميزة واحدة", "مثال صغير", "نتيجة"),
+            naturalAnswer = "I stay calm when things get busy. People know they can count on me to finish the work.",
+            proAnswer = "My biggest strength is solving problems calmly. When plans change, I break the work into small steps and make sure we still finish on time.",
+            shortAnswer = "I stay calm and finish my work on time.",
+            trapAr = "قول مثال بسيط بدل كلام عام زي 'I am very good'."
         ),
         InterviewQuestion(
             id = "q4",
@@ -236,38 +238,38 @@ object NabraData {
             categoryAr = "نقاط الضعف",
             questionEn = "What is your biggest weakness?",
             questionAr = "إيه أكبر نقطة ضعف عندك؟",
-            hintAr = "اختار عادة شغل حقيقية (مش قاتلة للوظيفة) وركز 70% من كلامك على إزاي بتصلحها.",
-            keyPoints = listOf("الوعي بالنفس", "الخطوات اللي خدتها", "التحسن الفعلي"),
-            naturalAnswer = "Sometimes I say yes to too many things at once because I want to be helpful. I'm getting much better at checking my priorities first.",
-            proAnswer = "Earlier in my career, I sometimes took on extra tasks before confirming capacity. Now I use clear priority lists and communicate realistic timelines early, which improved both my focus and reliability.",
-            shortAnswer = "I used to overcommit, so now I manage priorities more realistically.",
-            trapAr = "ابعد عن كليشيه 'I'm a perfectionist' أو 'I have no weaknesses'."
+            hintAr = "احكي عادة بسيطة وقول إزاي بتحاول تحسّنها دلوقتي.",
+            keyPoints = listOf("عادة بسيطة", "إزاي بتصلحها", "تحسن"),
+            naturalAnswer = "Sometimes I say yes to too many tasks at once. I'm learning to check my list first.",
+            proAnswer = "Sometimes I spend too much time on small details. Now I make a clear list every morning and do the most important things first.",
+            shortAnswer = "I used to take on too much, so now I plan my day better.",
+            trapAr = "بلاش جملة 'I am a perfectionist' لأنها بقت محفوظة."
         ),
         InterviewQuestion(
             id = "q5",
             category = "Behavioral",
             categoryAr = "المواقف (STAR)",
-            questionEn = "Tell me about a time you faced a difficult challenge at work.",
-            questionAr = "احكيلي عن موقف صعب أو تحدي واجهته وحليته إزاي؟",
-            hintAr = "جاوب بطريقة STAR: الموقف (Situation) ← مهمتك (Task) ← عملت إيه (Action) ← النتيجة (Result).",
-            keyPoints = listOf("Situation: السياق", "Task: المطلوب", "Action: فعلك", "Result: النتيجة"),
-            naturalAnswer = "We had a sudden deadline change and everyone was stressed. I helped split the work into small steps, checked in daily, and we finished on time.",
-            proAnswer = "On a high-priority project, the scope shifted just days before launch (S/T). I reorganized the remaining tasks by impact, aligned stakeholders on must-haves, and kept daily updates concise (A). As a result, we delivered on schedule with zero critical issues (R).",
-            shortAnswer = "I broke down a tough deadline, aligned the team, and delivered on time.",
-            trapAr = "متتكلمش بس بـ 'we' — وضح إنت شخصيًا عملت إيه (I did...)."
+            questionEn = "Tell me about a time you faced a problem at work.",
+            questionAr = "احكيلي عن موقف أو مشكلة واجهتك وحليتها إزاي؟",
+            hintAr = "احكيها ببساطة: كان فيه مشكلة إيه ← إنت عملت إيه ← حصل إيه في الآخر.",
+            keyPoints = listOf("S: الموقف", "T: المطلوب", "A: عملت إيه", "R: النتيجة"),
+            naturalAnswer = "We had a lot of work and a short deadline. I made a simple plan with the team, we divided the tasks, and we finished on time.",
+            proAnswer = "We had an urgent task with very little time left. I listed what had to be done first, talked clearly with everyone on the team, and helped finish the work on time without mistakes.",
+            shortAnswer = "I made a clear plan, worked with the team, and finished on time.",
+            trapAr = "قول إنت عملت إيه بنفسك (I did) مش بس (We did)."
         ),
         InterviewQuestion(
             id = "q6",
             category = "Behavioral",
             categoryAr = "المواقف (STAR)",
-            questionEn = "Tell me about a disagreement with a coworker and how you handled it.",
-            questionAr = "لو اختلفت مع زميل في الشغل، اتصرفت إزاي؟",
-            hintAr = "بيّن إنك بتسمع باحترام وبتركز على مصلحة الشغل مش مين اللي صح.",
-            keyPoints = listOf("استماع باحترام", "أهداف مشتركة", "حل عملي"),
-            naturalAnswer = "A teammate and I wanted to solve a task differently. Instead of arguing, we talked through the pros and cons and chose what worked best for the deadline.",
-            proAnswer = "A colleague and I had different views on an approach. I initiated a quick one-on-one to understand their concerns first, mapped both options against the team's goals, and we agreed on a hybrid solution that saved time and kept collaboration strong.",
-            shortAnswer = "I listened first, aligned on shared goals, and found a practical compromise.",
-            trapAr = "أبدًا متلومش زميلك أو تبين إنك كسبت الخناقة."
+            questionEn = "How do you handle a disagreement with a coworker?",
+            questionAr = "بتتصرف إزاي لو اختلفت مع زميل في الشغل؟",
+            hintAr = "بيّن إنك هادي وبتسمع وبتدور على حل يمشي الشغل.",
+            keyPoints = listOf("اسمع بهدوء", "ركز على الشغل", "حل مشترك"),
+            naturalAnswer = "I listen to their side first, then we talk calmly and pick the best idea for the work.",
+            proAnswer = "When we don't agree, I stay calm and listen to understand their point. Then we talk about what's best for the team and agree on a simple solution.",
+            shortAnswer = "I listen first and focus on a calm solution.",
+            trapAr = "متلومش زميلك ولا تبين إنك بتتعصب."
         ),
         InterviewQuestion(
             id = "q7",
@@ -275,12 +277,12 @@ object NabraData {
             categoryAr = "الدوافع",
             questionEn = "Why are you leaving your current job?",
             questionAr = "ليه عاوز تسيب شغلك الحالي؟",
-            hintAr = "خلي كلامك إيجابي وموجه للمستقبل — ممنوع ذم الشركة القديمة.",
-            keyPoints = listOf("تقدير للتجربة السابقة", "الرغبة في النمو", "ربط بالفرصة الجديدة"),
-            naturalAnswer = "I learned a lot where I am, and now I feel ready to take on new challenges and grow in a new environment.",
-            proAnswer = "I'm genuinely grateful for the skills and relationships I built in my current role. At this stage, I'm looking for a new challenge that offers stronger growth opportunities and lets me make a broader impact.",
-            shortAnswer = "I'm grateful for my current role and ready for my next growth step.",
-            trapAr = "متشتكيش من المدير أو المرتب أو ضغط الشغل."
+            hintAr = "خلي كلامك إيجابي — اشكر شغلك القديم وقول إنك جاهز لخطوة جديدة.",
+            keyPoints = listOf("تقدير للقديم", "رغبة في التعلم", "خطوة جديدة"),
+            naturalAnswer = "I learned a lot in my current job, and now I'm ready for a new challenge.",
+            proAnswer = "I'm thankful for what I learned in my current job. Now I'm looking for a new place where I can learn more and take on bigger tasks.",
+            shortAnswer = "I'm ready for my next step and more growth.",
+            trapAr = "متشتكيش من المدير أو المرتب القديم."
         ),
         InterviewQuestion(
             id = "q8",
@@ -288,12 +290,12 @@ object NabraData {
             categoryAr = "الراتب والختام",
             questionEn = "What are your salary expectations?",
             questionAr = "إيه توقعاتك للمرتب؟",
-            hintAr = "ادي مرونة أو مدى سعري مدروس، واسألهم عن الـ budget range بتاع الوظيفة.",
-            keyPoints = listOf("مرونة واحترافية", "نطاق سعري عادل", "سؤال عن الميزانية"),
-            naturalAnswer = "I'm flexible and looking for a fair salary that matches the role and my experience. What range do you have in mind?",
-            proAnswer = "I'm open to discussing a competitive compensation package that reflects the scope of the role and the value I bring. Could you share the budgeted range for this position?",
-            shortAnswer = "I'm flexible for a competitive, market-aligned package.",
-            trapAr = "متقولش رقم قليل جدًا خوفًا من الرفض، ولا رقم ثابت من غير نقاش."
+            hintAr = "خلي ردك مرن واسألهم عن الميزانية بتاعتهم.",
+            keyPoints = listOf("مرونة", "مرتب عادل", "اسأل عن الميزانية"),
+            naturalAnswer = "I'm flexible and looking for a fair salary for this job. What range do you have in mind?",
+            proAnswer = "I'm open to a fair salary that matches my experience and the job. Could you share the budget for this role?",
+            shortAnswer = "I'm flexible for a fair salary.",
+            trapAr = "متقولش رقم قليل جدًا لمجرد الخوف من الرفض."
         ),
         InterviewQuestion(
             id = "q9",
@@ -301,25 +303,23 @@ object NabraData {
             categoryAr = "الختام",
             questionEn = "Do you have any questions for us?",
             questionAr = "عندك أي أسئلة لينا؟",
-            hintAr = "أبدًا متقولش 'لأ شكرًا'. اسأل سؤال ذكي يبين إنك جاهز تنجح في المكان.",
-            keyPoints = listOf("معيار النجاح", "أسلوب عمل الفريق", "الخطوة الجاية"),
-            naturalAnswer = "Yes! What does a great first few months look like in this role, and what are the biggest priorities for the team right now?",
-            proAnswer = "Definitely. From your perspective, what separates a good hire from a standout performer during the first 90 days in this role?",
-            shortAnswer = "What defines success in the first 90 days on this team?",
-            trapAr = "متبدأش أسئلتك بالإجازات أو المواعيد قبل ما تبين اهتمامك بالوظيفة."
+            hintAr = "اسأل سؤال بسيط يبين إنك مهتم تنجح في الشغل.",
+            keyPoints = listOf("بداية موفقة", "أسلوب الفريق", "الخطوة الجاية"),
+            naturalAnswer = "Yes! What should I focus on in the first few months to do well here?",
+            proAnswer = "Yes, I have one question: what makes someone really successful on your team during the first few months?",
+            shortAnswer = "What does a good start look like in this role?",
+            trapAr = "متقولش لأ شكرًا — اسأل سؤال واحد على الأقل."
         )
     )
 
     val powerVerbUpgrades: List<Pair<String, String>> = listOf(
-        "i helped" to "استخدم: I contributed to / I partnered on",
-        "i did" to "استخدم: I executed / I delivered / I completed",
-        "i made" to "استخدم: I built / I created / I designed",
-        "very good" to "استخدم: strong / impressive / highly effective",
-        "very bad" to "استخدم: challenging / suboptimal / needed improvement",
-        "a lot of" to "استخدم: substantial / extensive / multiple",
-        "fix" to "استخدم: resolve / streamline / troubleshoot",
-        "work with" to "استخدم: collaborate with / coordinate across",
-        "sorry" to "خفف الاعتذار وقول: To clarify / Let me rephrase",
-        "maybe" to "استخدم: likely / I expect / based on my experience"
+        "i did" to "الأسهل والأشيك: I finished / I handled",
+        "i made" to "الأسهل والأشيك: I built / I set up",
+        "very good" to "بدلها قول: great / strong",
+        "very bad" to "بدلها قول: hard / not easy",
+        "a lot of" to "بدلها قول: many / plenty of",
+        "fix" to "بدلها قول: solve",
+        "sorry" to "خفف الاعتذار وقول: Let me explain",
+        "maybe" to "الأقوى قول: I think / I believe"
     )
 }
