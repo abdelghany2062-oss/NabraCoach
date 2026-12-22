@@ -5,6 +5,13 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-build
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,11 +30,36 @@ jobs:
         with:
           gradle-version: '8.8'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Decode persistent keystore
+        if: ${{ env.KEYSTORE_B64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/nabra.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/nabra.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed APK
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          gradle assembleDebug --no-daemon \
+            -PappVersionCode=${{ github.run_number }} \
+            -PappVersionName=1.0.${{ github.run_number }}
+          cp app/build/outputs/apk/debug/app-debug.apk NabraCoach-v${{ github.run_number }}.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: NabraCoach-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: NabraCoach-v${{ github.run_number }}.apk
+
+      - name: Publish GitHub Release (for in-app auto-update)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: NabraCoach v1.0.${{ github.run_number }}
+          body: "تحديث جديد لتطبيق نَبرة (NabraCoach) — واجهة هادية، كلمات سهلة، وترجمة فورية."
+          make_latest: "true"
+          files: NabraCoach-v${{ github.run_number }}.apk
