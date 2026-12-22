@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.RecordVoiceOver
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -73,12 +72,15 @@ import com.nabracoach.app.data.SmartEngine
 import com.nabracoach.app.model.InterviewFeedback
 import com.nabracoach.app.model.SavedEntry
 import com.nabracoach.app.ui.theme.AccentAmber
+import com.nabracoach.app.ui.theme.AccentAmberSoft
 import com.nabracoach.app.ui.theme.AccentEmerald
 import com.nabracoach.app.ui.theme.AccentIndigo
+import com.nabracoach.app.ui.theme.AccentIndigoSoft
 import com.nabracoach.app.ui.theme.AccentRose
 import com.nabracoach.app.ui.theme.BgDark
 import com.nabracoach.app.ui.theme.CardBorder
 import com.nabracoach.app.ui.theme.PrimaryTeal
+import com.nabracoach.app.ui.theme.PrimaryTealSoft
 import com.nabracoach.app.ui.theme.SurfaceDark
 import com.nabracoach.app.ui.theme.SurfaceVariantDark
 import com.nabracoach.app.ui.theme.TextPrimary
@@ -124,11 +126,11 @@ fun InterviewScreen(
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
-                putExtra(RecognizerIntent.EXTRA_PROMPT, "Answer the interviewer in English...")
+                putExtra(RecognizerIntent.EXTRA_PROMPT, "Answer in simple English...")
             }
             speechLauncher.launch(intent)
         } catch (_: Exception) {
-            onShowMessage("خدمة التعرف على الصوت غير متاحة على الجهاز ده")
+            onShowMessage("خدمة الصوت غير متاحة على الجهاز ده")
         }
     }
 
@@ -137,9 +139,8 @@ fun InterviewScreen(
             .fillMaxSize()
             .background(BgDark)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 18.dp, vertical = 16.dp)
     ) {
-        // Header
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -147,34 +148,33 @@ fun InterviewScreen(
         ) {
             Column {
                 Text(
-                    text = "محاكي الانترفيو",
+                    text = "تمرين الانترفيو",
                     color = TextPrimary,
-                    fontSize = 20.sp,
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "اتكلم بصوتك، خُد تقييم STAR فوري + إجابة Pro",
+                    text = "جاوب بكلام بسيط وخُد تقييم فوري",
                     color = TextSecondary,
-                    fontSize = 12.sp
+                    fontSize = 13.sp
                 )
             }
             Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = AccentIndigo.copy(alpha = 0.16f)
+                shape = RoundedCornerShape(12.dp),
+                color = PrimaryTealSoft
             ) {
                 Text(
                     text = "${currentIndex + 1} / ${filteredQuestions.size}",
-                    color = AccentIndigo,
+                    color = PrimaryTeal,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        // Category filter chips
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -187,23 +187,30 @@ fun InterviewScreen(
                     onClick = { selectedCat = cat },
                     label = { Text(cat, fontSize = 12.sp) },
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = PrimaryTeal.copy(alpha = 0.2f),
+                        selectedContainerColor = PrimaryTealSoft,
                         selectedLabelColor = PrimaryTeal
+                    ),
+                    border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = selectedCat == cat,
+                        borderColor = CardBorder,
+                        selectedBorderColor = PrimaryTeal.copy(alpha = 0.4f)
                     )
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         // Question Card
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = SurfaceDark),
-            border = BorderStroke(1.dp, AccentIndigo.copy(alpha = 0.4f)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+            border = BorderStroke(1.dp, CardBorder),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(18.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -211,32 +218,27 @@ fun InterviewScreen(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = AccentIndigo.copy(alpha = 0.16f)
+                        color = AccentIndigoSoft
                     ) {
                         Text(
                             text = question.categoryAr,
                             color = AccentIndigo,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
                         )
                     }
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(
-                            onClick = { onSpeak(question.questionEn, 0.92f) },
+                            onClick = { onSpeak(question.questionEn, 0.9f) },
                             modifier = Modifier.size(36.dp)
                         ) {
-                            Icon(
-                                Icons.Default.RecordVoiceOver,
-                                contentDescription = "اسمع السؤال",
-                                tint = PrimaryTeal
-                            )
+                            Icon(Icons.Default.RecordVoiceOver, contentDescription = "اسمع السؤال", tint = PrimaryTeal)
                         }
                         IconButton(
                             onClick = {
-                                if (currentIndex > 0) currentIndex--
-                                else currentIndex = filteredQuestions.lastIndex
+                                currentIndex = if (currentIndex > 0) currentIndex - 1 else filteredQuestions.lastIndex
                             },
                             modifier = Modifier.size(34.dp)
                         ) {
@@ -244,8 +246,7 @@ fun InterviewScreen(
                         }
                         IconButton(
                             onClick = {
-                                if (currentIndex < filteredQuestions.lastIndex) currentIndex++
-                                else currentIndex = 0
+                                currentIndex = if (currentIndex < filteredQuestions.lastIndex) currentIndex + 1 else 0
                             },
                             modifier = Modifier.size(34.dp)
                         ) {
@@ -254,37 +255,28 @@ fun InterviewScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Text(
                         text = question.questionEn,
                         color = TextPrimary,
-                        fontSize = 19.sp,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        lineHeight = 26.sp
+                        lineHeight = 27.sp
                     )
                 }
 
                 Spacer(modifier = Modifier.height(6.dp))
+                Text(text = question.questionAr, color = TextSecondary, fontSize = 14.sp)
 
-                Text(
-                    text = question.questionAr,
-                    color = TextSecondary,
-                    fontSize = 13.sp
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
+                Spacer(modifier = Modifier.height(12.dp))
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = SurfaceVariantDark,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
-                        modifier = Modifier.padding(10.dp),
-                        verticalAlignment = Alignment.Top
-                    ) {
+                    Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.Top) {
                         Icon(
                             Icons.Default.Lightbulb,
                             contentDescription = null,
@@ -294,9 +286,9 @@ fun InterviewScreen(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = question.hintAr,
-                            color = TextPrimary.copy(alpha = 0.88f),
-                            fontSize = 12.sp,
-                            lineHeight = 18.sp
+                            color = TextPrimary,
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp
                         )
                     }
                 }
@@ -307,18 +299,14 @@ fun InterviewScreen(
 
         // Answer Input
         Card(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = SurfaceDark),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
             border = BorderStroke(1.dp, CardBorder),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
-                Text(
-                    text = "إجابتك (اكتب أو اتكلم بالإنجليزي):",
-                    color = TextSecondary,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium
-                )
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("إجابتك بالإنجليزي:", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 Spacer(modifier = Modifier.height(8.dp))
 
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -327,9 +315,9 @@ fun InterviewScreen(
                         onValueChange = { userAnswer = it },
                         placeholder = {
                             Text(
-                                "e.g., When our team faced a tight deadline, I prioritized key tasks and delivered on time...",
-                                color = TextSecondary.copy(alpha = 0.6f),
-                                fontSize = 13.sp
+                                "Write or speak a simple answer...",
+                                color = TextSecondary.copy(alpha = 0.65f),
+                                fontSize = 14.sp
                             )
                         },
                         modifier = Modifier.fillMaxWidth(),
@@ -338,6 +326,8 @@ fun InterviewScreen(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = PrimaryTeal,
                             unfocusedBorderColor = CardBorder,
+                            focusedContainerColor = BgDark,
+                            unfocusedContainerColor = BgDark,
                             focusedTextColor = TextPrimary,
                             unfocusedTextColor = TextPrimary
                         ),
@@ -345,7 +335,7 @@ fun InterviewScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -361,35 +351,29 @@ fun InterviewScreen(
                                 onPracticeLogged()
                             }
                         },
-                        modifier = Modifier.weight(1f).height(46.dp),
+                        modifier = Modifier.weight(1f).height(48.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = PrimaryTeal),
-                        shape = RoundedCornerShape(13.dp)
+                        shape = RoundedCornerShape(14.dp)
                     ) {
-                        Icon(Icons.Default.Psychology, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Psychology, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.White)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("قيّم إجابتي", fontWeight = FontWeight.Bold, color = Color(0xFF042F2E))
+                        Text("قيّم إجابتي", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 15.sp)
                     }
 
                     Surface(
                         onClick = { launchAnswerMic() },
                         shape = CircleShape,
-                        color = AccentIndigo,
-                        modifier = Modifier.size(46.dp)
+                        color = PrimaryTealSoft,
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                Icons.Default.Mic,
-                                contentDescription = "سجل إجابتك",
-                                tint = Color.White,
-                                modifier = Modifier.size(22.dp)
-                            )
+                            Icon(Icons.Default.Mic, contentDescription = "سجل إجابتك", tint = PrimaryTeal, modifier = Modifier.size(22.dp))
                         }
                     }
                 }
             }
         }
 
-        // Coach Feedback Section
         AnimatedVisibility(visible = feedback != null) {
             feedback?.let { fb ->
                 Spacer(modifier = Modifier.height(14.dp))
@@ -401,7 +385,7 @@ fun InterviewScreen(
                 Card(
                     shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = SurfaceDark),
-                    border = BorderStroke(1.dp, scoreColor.copy(alpha = 0.45f)),
+                    border = BorderStroke(1.dp, CardBorder),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -410,85 +394,37 @@ fun InterviewScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = "تقييم المدرب الذكي",
-                                color = TextPrimary,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = scoreColor.copy(alpha = 0.16f)
-                            ) {
-                                Text(
-                                    text = "${fb.overallScore} / 100",
-                                    color = scoreColor,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                                )
-                            }
+                            Text("تقييم المدرب", color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text("${fb.overallScore} / 100", color = scoreColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                         }
-
                         Spacer(modifier = Modifier.height(8.dp))
                         LinearProgressIndicator(
                             progress = { fb.overallScore / 100f },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(7.dp)
-                                .clip(RoundedCornerShape(4.dp)),
+                            modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
                             color = scoreColor,
                             trackColor = SurfaceVariantDark
                         )
-
                         Spacer(modifier = Modifier.height(10.dp))
-                        Text(
-                            text = fb.coachMessageAr,
-                            color = TextPrimary.copy(alpha = 0.92f),
-                            fontSize = 13.sp,
-                            lineHeight = 19.sp
-                        )
-
+                        Text(fb.coachMessageAr, color = TextPrimary, fontSize = 13.sp, lineHeight = 20.sp)
                         Spacer(modifier = Modifier.height(12.dp))
-                        Text(
-                            text = "فحص عناصر STAR (${fb.wordCount} كلمة):",
-                            color = TextSecondary,
-                            fontSize = 12.sp
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            StarBadge("S • سياق", fb.starSituation)
-                            StarBadge("T • مهمة", fb.starTask)
-                            StarBadge("A • فعلك", fb.starAction)
-                            StarBadge("R • نتيجة", fb.starResult)
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            StarBadge("سياق", fb.starSituation)
+                            StarBadge("مهمة", fb.starTask)
+                            StarBadge("فعلك", fb.starAction)
+                            StarBadge("نتيجة", fb.starResult)
                         }
-
                         if (fb.fillerWordsFound.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(10.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.WarningAmber, contentDescription = null, tint = AccentAmber, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = "كلمات حشوية قلل منها: ${fb.fillerWordsFound.joinToString(", ")}",
-                                    color = AccentAmber,
-                                    fontSize = 12.sp
-                                )
+                                Text("قلل من: ${fb.fillerWordsFound.joinToString(", ")}", color = AccentAmber, fontSize = 12.sp)
                             }
                         }
-
                         if (fb.upgradeTips.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(10.dp))
-                            Text("ترقية الأفعال:", color = PrimaryTeal, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                             fb.upgradeTips.forEach { (weak, tip) ->
-                                Text(
-                                    text = "• بدل \"$weak\" ← $tip",
-                                    color = TextPrimary.copy(alpha = 0.9f),
-                                    fontSize = 12.sp,
-                                    modifier = Modifier.padding(top = 3.dp)
-                                )
+                                Text("• بدل \"$weak\" ← $tip", color = TextPrimary, fontSize = 12.sp, modifier = Modifier.padding(top = 3.dp))
                             }
                         }
                     }
@@ -498,25 +434,23 @@ fun InterviewScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Toggle Model Answers
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             OutlinedButton(
                 onClick = { showModels = !showModels },
-                modifier = Modifier.weight(1f).height(44.dp),
-                border = BorderStroke(1.dp, AccentIndigo.copy(alpha = 0.5f)),
+                modifier = Modifier.weight(1f).height(46.dp),
+                border = BorderStroke(1.dp, CardBorder),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text(
-                    text = if (showModels) "إخفاء الإجابات النموذجية" else "شوف إجابات نموذجية (3 مستويات)",
-                    color = AccentIndigo,
-                    fontSize = 12.sp,
+                    text = if (showModels) "إخفاء الإجابات السهلة" else "شوف إجابات سهلة جاهزة",
+                    color = TextPrimary,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             }
-
             Surface(
                 onClick = {
                     onSaveEntry(
@@ -531,76 +465,63 @@ fun InterviewScreen(
                             timestamp = System.currentTimeMillis()
                         )
                     )
-                    onShowMessage("تم حفظ السؤال والإجابة في بنك إجاباتك ✓")
+                    onShowMessage("اتحفظت في إجاباتي ✓")
                 },
                 shape = RoundedCornerShape(12.dp),
-                color = PrimaryTeal.copy(alpha = 0.14f),
-                modifier = Modifier.height(44.dp)
+                color = PrimaryTealSoft,
+                modifier = Modifier.height(46.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Default.BookmarkAdd, contentDescription = "حفظ", tint = PrimaryTeal, modifier = Modifier.size(18.dp))
+                Row(modifier = Modifier.padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.BookmarkAdd, contentDescription = "حفظ", tint = PrimaryTeal, modifier = Modifier.size(20.dp))
                 }
             }
         }
 
         AnimatedVisibility(visible = showModels) {
-            Column(
-                modifier = Modifier.padding(top = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+            Column(modifier = Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 LevelResultCard(
-                    badge = "PRO ANSWER • إجابة مقنعة للـ HR",
-                    accent = AccentIndigo,
-                    text = question.proAnswer,
-                    onPlay = { onSpeak(question.proAnswer, null) },
-                    onPlaySlow = { onSpeak(question.proAnswer, 0.78f) },
-                    onCopy = {
-                        clipboard.setText(AnnotatedString(question.proAnswer))
-                        onShowMessage("تم نسخ الإجابة الـ Pro")
-                    }
-                )
-                LevelResultCard(
-                    badge = "NATURAL • طبيعية وسهلة الحفظ",
+                    badge = "سهلة وطبيعية (الأسهل)",
                     accent = PrimaryTeal,
                     text = question.naturalAnswer,
                     onPlay = { onSpeak(question.naturalAnswer, null) },
-                    onPlaySlow = { onSpeak(question.naturalAnswer, 0.78f) },
+                    onPlaySlow = { onSpeak(question.naturalAnswer, 0.72f) },
                     onCopy = {
                         clipboard.setText(AnnotatedString(question.naturalAnswer))
-                        onShowMessage("تم نسخ الإجابة الطبيعية")
+                        onShowMessage("تم النسخ")
                     }
                 )
                 LevelResultCard(
-                    badge = "SHORT • إجابة سريعة",
+                    badge = "للانترفيو (مرتبة وبسيطة)",
+                    accent = AccentIndigo,
+                    text = question.proAnswer,
+                    onPlay = { onSpeak(question.proAnswer, null) },
+                    onPlaySlow = { onSpeak(question.proAnswer, 0.72f) },
+                    onCopy = {
+                        clipboard.setText(AnnotatedString(question.proAnswer))
+                        onShowMessage("تم النسخ")
+                    }
+                )
+                LevelResultCard(
+                    badge = "مختصرة (رد سريع)",
                     accent = AccentEmerald,
                     text = question.shortAnswer,
                     onPlay = { onSpeak(question.shortAnswer, null) },
-                    onPlaySlow = { onSpeak(question.shortAnswer, 0.78f) },
+                    onPlaySlow = { onSpeak(question.shortAnswer, 0.72f) },
                     onCopy = {
                         clipboard.setText(AnnotatedString(question.shortAnswer))
-                        onShowMessage("تم نسخ الإجابة المختصرة")
+                        onShowMessage("تم النسخ")
                     }
                 )
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = AccentAmber.copy(alpha = 0.08f),
-                    border = BorderStroke(1.dp, AccentAmber.copy(alpha = 0.3f)),
+                    shape = RoundedCornerShape(14.dp),
+                    color = AccentAmberSoft,
+                    border = BorderStroke(1.dp, AccentAmber.copy(alpha = 0.25f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(Icons.Default.WarningAmber, contentDescription = null, tint = AccentAmber, modifier = Modifier.size(16.dp))
+                    Row(modifier = Modifier.padding(13.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Lightbulb, contentDescription = null, tint = AccentAmber, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "احذر: ${question.trapAr}",
-                            color = Color(0xFFFCD34D),
-                            fontSize = 12.sp
-                        )
+                        Text(text = "نصيحة: ${question.trapAr}", color = TextPrimary, fontSize = 12.sp)
                     }
                 }
             }
@@ -617,13 +538,13 @@ private fun StarBadge(label: String, hit: Boolean) {
             imageVector = if (hit) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
             contentDescription = null,
             tint = if (hit) AccentEmerald else TextSecondary,
-            modifier = Modifier.size(14.dp)
+            modifier = Modifier.size(15.dp)
         )
-        Spacer(modifier = Modifier.width(3.dp))
+        Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = label,
             color = if (hit) TextPrimary else TextSecondary,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = if (hit) FontWeight.Bold else FontWeight.Normal
         )
     }
