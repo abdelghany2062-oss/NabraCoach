@@ -61,6 +61,7 @@ fun SettingsScreen(
     settings: AppSettings,
     onUpdateSettings: (AppSettings) -> Unit,
     onPreviewVoice: (String, Float) -> Unit,
+    onCheckUpdates: () -> Unit,
     onShowMessage: (String) -> Unit
 ) {
     var accent by remember(settings.accent) { mutableStateOf(settings.accent) }
@@ -259,6 +260,17 @@ fun SettingsScreen(
             Icon(Icons.Default.Save, contentDescription = null, tint = Color.White)
             Spacer(modifier = Modifier.width(6.dp))
             Text("حفظ الإعدادات", color = Color.White, fontWeight = FontWeight.Bold)
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        OutlinedButton(
+            onClick = onCheckUpdates,
+            modifier = Modifier.fillMaxWidth().height(46.dp),
+            border = BorderStroke(1.dp, CardBorder),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Text("فحص التحديثات الآن", color = PrimaryTeal, fontWeight = FontWeight.SemiBold)
         }
 
         Spacer(modifier = Modifier.height(24.dp))
