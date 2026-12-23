@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -55,6 +57,7 @@ import com.nabracoach.app.ui.theme.PrimaryTeal
 import com.nabracoach.app.ui.theme.SurfaceDark
 import com.nabracoach.app.ui.theme.TextPrimary
 import com.nabracoach.app.ui.theme.TextSecondary
+import com.nabracoach.app.util.UpdateChecker
 
 @Composable
 fun SettingsScreen(
@@ -64,6 +67,9 @@ fun SettingsScreen(
     onCheckUpdates: () -> Unit,
     onShowMessage: (String) -> Unit
 ) {
+    val context = LocalContext.current
+    val currentVersionName = remember { UpdateChecker.getCurrentVersionName(context) }
+    val currentVersionCode = remember { UpdateChecker.getCurrentVersionCode(context) }
     var accent by remember(settings.accent) { mutableStateOf(settings.accent) }
     var speechRate by remember(settings.speechRate) { mutableFloatStateOf(settings.speechRate) }
     var apiKey by remember(settings.aiApiKey) { mutableStateOf(settings.aiApiKey) }
@@ -271,6 +277,38 @@ fun SettingsScreen(
             shape = RoundedCornerShape(14.dp)
         ) {
             Text("فحص التحديثات الآن", color = PrimaryTeal, fontWeight = FontWeight.SemiBold)
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = SurfaceDark,
+            border = BorderStroke(1.dp, CardBorder),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "الإصدار الحالي",
+                    color = TextSecondary,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium
+                )
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Text(
+                        text = "v$currentVersionName (build $currentVersionCode)",
+                        color = PrimaryTeal,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(24.dp))
