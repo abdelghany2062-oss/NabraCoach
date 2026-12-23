@@ -21,6 +21,17 @@ object NabraData {
         "إيه نقطة ضعفك؟"
     )
 
+    val rescuePhrases = listOf(
+        "ممكن تعيد السؤال ببطء؟",
+        "ممكن لحظة أفكر؟",
+        "مفهمتش الكلمة دي",
+        "ممكن تقولها بطريقة أسهل؟",
+        "النت بيقطع، سامعني؟",
+        "خليني أجاوبك باختصار",
+        "هكلمك وأتابع معاك",
+        "آسف على التأخير"
+    )
+
     val phrasePatterns: List<PhrasePattern> = listOf(
         PhrasePattern(
             keywords = listOf("طور", "تطوير", "أطور", "اتعلم", "أتعلم", "نمو", "grow", "develop", "learn more"),
@@ -189,6 +200,118 @@ object NabraData {
                 powerWords = listOf("focus on", "first few months", "do a great job"),
                 category = "الختام"
             )
+        ),
+        PhrasePattern(
+            keywords = listOf("تعيد", "عيد", "ببطء", "repeat", "slowly", "say again", "again please"),
+            result = TranslationResult(
+                sourceText = "ممكن تعيد السؤال ببطء؟",
+                detectedIntent = "إنك تطلب يعيد السؤال بالراحة",
+                naturalEnglish = "Could you say that again a little slower, please?",
+                interviewPro = "Sorry, could you please repeat the question a bit more slowly?",
+                shortDirect = "Could you repeat that, please?",
+                literalTrap = "Repeat again please, I no hear.",
+                whyNotLiteral = "بلاش 'repeat again' لأن repeat لوحدها معناها يعيد. قول 'say that again a little slower' — مهذبة وطبيعية جدًا.",
+                powerWords = listOf("say that again", "a little slower", "please"),
+                category = "جمل الإنقاذ"
+            )
+        ),
+        PhrasePattern(
+            keywords = listOf("لحظة", "ثانية", "افكر", "أفكر", "moment", "second", "time to think"),
+            result = TranslationResult(
+                sourceText = "ممكن لحظة أفكر؟",
+                detectedIntent = "طلب ثانية ترتب فيها إجابتك",
+                naturalEnglish = "Give me one second to think about that.",
+                interviewPro = "That's a good question. Could I take a quick moment to think?",
+                shortDirect = "Let me think for a second.",
+                literalTrap = "Wait me, I want thinking.",
+                whyNotLiteral = "من حقك تاخد لحظة تفكر. قول 'take a quick moment' أو 'That's a good question' وبتبين إنك واثق وهادي.",
+                powerWords = listOf("good question", "quick moment", "think about that"),
+                category = "جمل الإنقاذ"
+            )
+        ),
+        PhrasePattern(
+            keywords = listOf("مفهمتش", "فهمت", "الكلمة", "didn't understand", "mean by", "what does"),
+            result = TranslationResult(
+                sourceText = "مفهمتش الكلمة دي",
+                detectedIntent = "توضيح كلمة أو سؤال مش واضح",
+                naturalEnglish = "I didn't catch that word. What do you mean by it?",
+                interviewPro = "I'm sorry, I'm not sure I understand that term. Could you explain what you mean?",
+                shortDirect = "Could you explain that word, please?",
+                literalTrap = "I don't understand English.",
+                whyNotLiteral = "أوعى تقول 'I don't understand English'! قول ببساطة 'I didn't catch that word' — طبيعية جدًا حتى بين الأجانب.",
+                powerWords = listOf("didn't catch that", "what do you mean", "explain"),
+                category = "جمل الإنقاذ"
+            )
+        ),
+        PhrasePattern(
+            keywords = listOf("بطريقة اسهل", "طريقة أسهل", "اسهل", "أسهل", "أبسط", "simpler", "easier", "plain"),
+            result = TranslationResult(
+                sourceText = "ممكن تقولها بطريقة أسهل؟",
+                detectedIntent = "طلب تبسيط السؤال",
+                naturalEnglish = "Could you say that in a simpler way?",
+                interviewPro = "Could you ask that another way so I can give you the best answer?",
+                shortDirect = "Could you make that a bit simpler?",
+                literalTrap = "Say it easy for me.",
+                whyNotLiteral = "بدل 'say it easy' قول 'in a simpler way' أو 'ask that another way' — سهلة ومحترمة جدًا.",
+                powerWords = listOf("simpler way", "another way", "best answer"),
+                category = "جمل الإنقاذ"
+            )
+        ),
+        PhrasePattern(
+            keywords = listOf("النت", "بيقطع", "سامعني", "الصوت", "connection", "hear me", "cutting out"),
+            result = TranslationResult(
+                sourceText = "النت بيقطع، سامعني؟",
+                detectedIntent = "مشكلة صوت أو نت في المكالمة",
+                naturalEnglish = "Your voice is breaking up. Can you hear me?",
+                interviewPro = "Sorry, the connection is a bit weak right now. Can you hear me okay?",
+                shortDirect = "Can you hear me? The connection is weak.",
+                literalTrap = "The net is cutting, you listen me?",
+                whyNotLiteral = "قول 'connection' بدل 'net'، وقول 'Can you hear me?' مش 'listen me' — بسيطة جدًا ومفهومة.",
+                powerWords = listOf("breaking up", "connection is weak", "can you hear me"),
+                category = "مواقف يومية"
+            )
+        ),
+        PhrasePattern(
+            keywords = listOf("باختصار", "اختصار", "ملخص", "الخلاصة", "in short", "briefly", "short answer"),
+            result = TranslationResult(
+                sourceText = "خليني أجاوبك باختصار",
+                detectedIntent = "تقديم إجابة قصيرة ومباشرة",
+                naturalEnglish = "To keep it short, here is the main point.",
+                interviewPro = "In short, I focus on doing clear, good work and helping my team.",
+                shortDirect = "In short, here is what matters most.",
+                literalTrap = "I will tell you in small words.",
+                whyNotLiteral = "قول 'In short' أو 'To keep it short' — دي أسهل طريقة تلخص بيها أي إجابة.",
+                powerWords = listOf("in short", "to keep it short", "main point"),
+                category = "مواقف يومية"
+            )
+        ),
+        PhrasePattern(
+            keywords = listOf("أتابع", "اتابع", "هكلمك", "تواصل", "follow up", "keep in touch", "get back"),
+            result = TranslationResult(
+                sourceText = "هكلمك وأتابع معاك",
+                detectedIntent = "الوعد بالمتابعة بعد المكالمة",
+                naturalEnglish = "I'll get back to you soon with an update.",
+                interviewPro = "Thank you for your time. I'll follow up with you soon.",
+                shortDirect = "I'll follow up with you soon.",
+                literalTrap = "I will talk with you after to see.",
+                whyNotLiteral = "قول 'I'll follow up' أو 'get back to you' — كلمتين صغيرين وبيبانوا احترافيين جدًا.",
+                powerWords = listOf("get back to you", "follow up", "with an update"),
+                category = "مواقف يومية"
+            )
+        ),
+        PhrasePattern(
+            keywords = listOf("تأخير", "اتأخرت", "متأخر", "sorry i'm late", "late", "delay"),
+            result = TranslationResult(
+                sourceText = "آسف على التأخير",
+                detectedIntent = "الاعتذار المهذب عن التأخير",
+                naturalEnglish = "Sorry I'm late. Thank you for waiting!",
+                interviewPro = "I'm really sorry for the delay, and thank you for your patience. I'm ready to start now.",
+                shortDirect = "Sorry for being late — thanks for waiting.",
+                literalTrap = "Sorry I come late because traffic very bad.",
+                whyNotLiteral = "الأجانب بيحبوا كلمة 'Thank you for waiting' بدل ما تحكي أعذار طويلة. خليك مختصر ومبتسم.",
+                powerWords = listOf("sorry I'm late", "thank you for waiting", "ready to start"),
+                category = "مواقف يومية"
+            )
         )
     )
 
@@ -309,6 +432,71 @@ object NabraData {
             proAnswer = "Yes, I have one question: what makes someone really successful on your team during the first few months?",
             shortAnswer = "What does a good start look like in this role?",
             trapAr = "متقولش لأ شكرًا — اسأل سؤال واحد على الأقل."
+        ),
+        InterviewQuestion(
+            id = "q10",
+            category = "Motivation",
+            categoryAr = "الدوافع",
+            questionEn = "Where do you see yourself in five years?",
+            questionAr = "شايف نفسك فين بعد 5 سنين؟",
+            hintAr = "بيّن إنك عاوز تتعلم وتبقى شاطر في شغلك وتكبر مع الشركة.",
+            keyPoints = listOf("تطور مهاراتك", "مسؤولية أكبر", "نمو مع الشركة"),
+            naturalAnswer = "I want to be really good at my job and keep growing with the company.",
+            proAnswer = "In five years, I'd like to build strong skills here, take on bigger tasks, and help new team members.",
+            shortAnswer = "Growing here and doing bigger work.",
+            trapAr = "بلاش تقول 'I want to be the manager in your place' — خليها هادية وبسيطة."
+        ),
+        InterviewQuestion(
+            id = "q11",
+            category = "Strength",
+            categoryAr = "نقاط القوة",
+            questionEn = "Why should we hire you?",
+            questionAr = "ليه المفروض نختارك إنت للوظيفة دي؟",
+            hintAr = "اربط بين شطارتك وبين الحاجة اللي الشركة محتاجاها في 3 جمل سهلة.",
+            keyPoints = listOf("خبرتك", "سريع التعلم", "ملتزم بالنتائج"),
+            naturalAnswer = "I work hard, learn fast, and I always try to help my team finish on time.",
+            proAnswer = "I bring real experience and a calm attitude. I pick up new things quickly, work well with others, and make sure the job gets done right.",
+            shortAnswer = "I'm reliable, I learn fast, and I get the work done.",
+            trapAr = "بلاش كلام عام زي 'I am the best'. قول صفات بسيطة وحقيقية."
+        ),
+        InterviewQuestion(
+            id = "q12",
+            category = "Behavioral",
+            categoryAr = "المواقف (STAR)",
+            questionEn = "Tell me about a mistake you made and what you learned.",
+            questionAr = "احكيلي عن غلطة عملتها في الشغل واتعلمت منها إيه؟",
+            hintAr = "اعترف بغلط بسيط ← قول صلحته إزاي ← قول اتعلمت منه إيه عشان ميتكررش.",
+            keyPoints = listOf("غلط بسيط", "صلحته فورًا", "الدرس المستفاد"),
+            naturalAnswer = "Once I missed a small detail in a task. I fixed it right away and now I always double-check my work.",
+            proAnswer = "In my last job, I sent a report with a small mistake because I rushed. I told my manager, fixed it fast, and started using a checklist so it doesn't happen again.",
+            shortAnswer = "I fixed it quickly and started checking my work twice.",
+            trapAr = "متقولش 'I never make mistakes' — كل الناس بتغلط والمهم إنك بتتعلم."
+        ),
+        InterviewQuestion(
+            id = "q13",
+            category = "Intro",
+            categoryAr = "الافتتاحية",
+            questionEn = "Do you prefer working alone or in a team?",
+            questionAr = "بتفضل تشتغل لوحدك ولا مع فريق؟",
+            hintAr = "قول إنك مرتاح في الاتنين: تقدر تركز لوحدك وتشتغل كويس مع الفريق.",
+            keyPoints = listOf("مرتاح لوحدي", "مرتاح مع فريق", "حسب المهمة"),
+            naturalAnswer = "I like both. I can focus alone, and I also enjoy working with a team.",
+            proAnswer = "I'm comfortable doing both. When a task needs focus, I work well on my own, and when we share a goal, I love working together with the team.",
+            shortAnswer = "I work well both on my own and with a team.",
+            trapAr = "متختارش واحد وترفض التاني خالص — التوازن أحسن إجابة."
+        ),
+        InterviewQuestion(
+            id = "q14",
+            category = "Closing",
+            categoryAr = "الختام",
+            questionEn = "When can you start?",
+            questionAr = "تقدر تبدأ شغل إمتى؟",
+            hintAr = "لو فاضي قول قريب، ولو شغال حالياً قول المدة المطلوبة بوضوح.",
+            keyPoints = listOf("ميعاد واضح", "احترام شغلك الحالي", "حماس للبداية"),
+            naturalAnswer = "I'm ready to start soon, as soon as we finish the details.",
+            proAnswer = "I just need to give a short notice at my current job, so I can start in about two weeks. I'm really looking forward to joining you.",
+            shortAnswer = "I can start right away / in two weeks.",
+            trapAr = "متسيبش شغلك الحالي بدون احترام — ده بيبين إنك إنسان محترم."
         )
     )
 

@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ContentCopy
@@ -335,6 +336,54 @@ fun TranslatorScreen(
                         text = sample,
                         color = TextPrimary,
                         fontSize = 12.sp,
+                        modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp)
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Quick rescue phrases bar
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Bolt,
+                contentDescription = null,
+                tint = AccentAmber,
+                modifier = Modifier.size(16.dp)
+            )
+            Text(
+                text = "جمل إنقاذ سريعة (مواقف يومية):",
+                color = AccentAmber,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Spacer(modifier = Modifier.height(6.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            NabraData.rescuePhrases.forEach { phrase ->
+                Surface(
+                    onClick = {
+                        inputText = phrase
+                        runTranslate(phrase)
+                    },
+                    shape = RoundedCornerShape(20.dp),
+                    color = AccentAmberSoft,
+                    border = BorderStroke(1.dp, AccentAmber.copy(alpha = 0.35f))
+                ) {
+                    Text(
+                        text = phrase,
+                        color = AccentAmber,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp)
                     )
                 }
